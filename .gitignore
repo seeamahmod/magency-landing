@@ -6,3 +6,6 @@ dist-ssr
 !.env.example
 *.log
 .claude
+
+.vercel
+.env*

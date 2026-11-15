@@ -1,7 +1,9 @@
-import { useParams } from "react-router-dom";
-import { useLang } from "../i18n/index.jsx";
-import { LLink, PillCta, Reveal, SectionHeading } from "../components/ui.jsx";
+import { Navigate, useParams } from "react-router-dom";
+import { useLang, localePath } from "../i18n/index.jsx";
+import { PillCta, Reveal, SectionHeading } from "../components/ui.jsx";
+import { LLink } from "../components/ui.jsx";
 import { ArrowLeft, CircleCheck, Lightbulb, ChartBar, Globe } from "../components/icons/index.js";
+import { PAGE_IMAGES, POST_IMAGES, PROJECT_IMAGES } from "../seo.js";
 import {
   Hero,
   Clients,
@@ -21,12 +23,18 @@ import {
   POSTS,
 } from "../sections/index.jsx";
 
-/** Shorter dark hero used by every inner page (same visual language as the home hero). */
-function PageHero({ title, text, image = "/images/hero.webp", crumb }) {
+/*
+ * Photo rule: every photo on the site appears exactly once.
+ * The home page owns the design photos; each inner page uses its own photos (see PAGE_IMAGES in seo.js).
+ * Inner pages therefore only reuse photo-free sections (WhyUs, Faq, Pricing, Stats, client logos).
+ */
+
+/** Dark hero used by every inner page. Without `image` it renders the photo-free gradient variant. */
+function PageHero({ title, text, image, crumb }) {
   const { t } = useLang();
   return (
-    <section className="page-hero" aria-labelledby="page-title">
-      <BgMedia image={image} className="hero__bg kenburns" priority />
+    <section className={`page-hero ${image ? "" : "page-hero--plain"}`} aria-labelledby="page-title">
+      {image && <BgMedia image={image} className="hero__bg kenburns" priority />}
       <div className="hero__shade" aria-hidden="true" />
       <div className="page-hero__content container">
         <nav aria-label="Breadcrumb" className="hero__tag anim-fade" style={{ "--d": "150ms" }}>
@@ -76,8 +84,8 @@ export function ServicesPage() {
   const p = t.pages.services;
   return (
     <>
-      <PageHero title={p.title} text={p.text} image="/images/services.webp" />
-      <Services />
+      <PageHero title={p.title} text={p.text} image={PAGE_IMAGES["/services"]} />
+      <Services showImage={false} />
       <section className="section" aria-labelledby="more-title">
         <div className="container">
           <SectionHeading label={p.moreLabel} title={<span id="more-title">{p.moreTitle}</span>} />
@@ -100,7 +108,7 @@ export function ServicesPage() {
         </div>
       </section>
       <WhyUs />
-      <CtaBand />
+      <CtaBand image="/images/cta-services.webp" />
       <Faq />
     </>
   );
@@ -111,12 +119,53 @@ export function ProjectsPage() {
   const p = t.pages.projects;
   return (
     <>
-      <PageHero title={p.title} text={p.text} image="/images/blog-2.webp" />
+      <PageHero title={p.title} text={p.text} image={PAGE_IMAGES["/projects"]} />
       <Clients />
-      <Blogs />
-      <Testimonials />
+      <section className="blogs section" aria-labelledby="projects-list-title">
+        <div className="container">
+          <SectionHeading label={p.listLabel} title={<span id="projects-list-title">{p.listTitle}</span>} />
+          <ul className="blogs__grid">
+            {POSTS.map((post, i) => (
+              <PostCard key={post.slug} post={post} delay={i * 100} image={PROJECT_IMAGES[post.slug]} pos="50% 50%" />
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Stats />
       <CtaBand />
     </>
+  );
+}
+
+function AboutStory() {
+  const { t } = useLang();
+  const p = t.pages.about;
+  return (
+    <section className="section" aria-labelledby="story-title">
+      <div className="container story">
+        <div className="story__copy">
+          <Reveal as="p" className="eyebrow eyebrow--left">
+            {p.storyLabel}
+          </Reveal>
+          <Reveal as="h2" id="story-title" className="story__title" delay={80}>
+            {p.storyTitle}
+          </Reveal>
+          {p.storyText.map((para, i) => (
+            <Reveal as="p" key={i} className="story__text" delay={140 + i * 60}>
+              {para}
+            </Reveal>
+          ))}
+          <Reveal delay={260}>
+            <PillCta to="/contact" size="lg">
+              {t.about.cta}
+            </PillCta>
+          </Reveal>
+        </div>
+        <Reveal className="story__media zoom-card" variant="right">
+          <img src="/images/about-story.webp" alt={p.storyImageAlt} loading="lazy" width="1400" height="788" />
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -125,13 +174,12 @@ export function AboutPage() {
   const p = t.pages.about;
   return (
     <>
-      <PageHero title={p.title} text={p.text} image="/images/about-team.webp" />
-      <About />
+      <PageHero title={p.title} text={p.text} image={PAGE_IMAGES["/about"]} />
+      <AboutStory />
       <Stats />
-      <Team />
       <WhyUs />
       <Clients />
-      <CtaBand />
+      <CtaBand image="/images/cta-about.webp" />
     </>
   );
 }
@@ -141,9 +189,8 @@ export function PricingPage() {
   const p = t.pages.pricing;
   return (
     <>
-      <PageHero title={p.title} text={p.text} />
+      <PageHero title={p.title} text={p.text} image={PAGE_IMAGES["/pricing"]} />
       <Pricing />
-      <Testimonials />
       <Faq />
     </>
   );
@@ -154,8 +201,8 @@ export function ContactPage() {
   const p = t.pages.contact;
   return (
     <>
-      <PageHero title={p.title} text={p.text} image="/images/contact.webp" />
-      <Contact heading={false} />
+      <PageHero title={p.title} text={p.text} image={PAGE_IMAGES["/contact"]} />
+      <Contact heading={false} image="/images/contact-side.webp" />
       <Faq />
     </>
   );
@@ -166,31 +213,17 @@ export function FaqPage() {
   const p = t.pages.faq;
   return (
     <>
-      <PageHero title={p.title} text={p.text} />
+      <PageHero title={p.title} text={p.text} image={PAGE_IMAGES["/faq"]} />
       <Faq />
       <CtaBand />
     </>
   );
 }
 
-export function BlogIndexPage() {
-  const { t } = useLang();
-  const p = t.pages.blog;
-  return (
-    <>
-      <PageHero title={p.title} text={p.text} image="/images/blog-1.webp" />
-      <section className="section" aria-label={p.title}>
-        <div className="container">
-          <ul className="blogs__grid">
-            {POSTS.map((post, i) => (
-              <PostCard key={post.slug} post={post} delay={i * 100} headingLevel={2} />
-            ))}
-          </ul>
-        </div>
-      </section>
-      <CtaBand />
-    </>
-  );
+/** The old /blog index listed the same cards as /projects — it now permanently redirects there. */
+export function BlogIndexRedirect() {
+  const { lang } = useLang();
+  return <Navigate to={localePath(lang, "/projects")} replace />;
 }
 
 export function BlogPostPage() {
@@ -202,7 +235,7 @@ export function BlogPostPage() {
   const pb = t.pages.blog;
   return (
     <>
-      <PageHero title={p.title} text={p.excerpt} image={post.img} crumb={pb.title} />
+      <PageHero title={p.title} text={p.excerpt} image={POST_IMAGES[slug]} crumb={t.pages.projects.title} />
       <article className="section article">
         <div className="container article__grid">
           <div className="article__body">
@@ -216,7 +249,7 @@ export function BlogPostPage() {
               </Reveal>
             ))}
             <Reveal>
-              <LLink to="/blog" className="text-link">
+              <LLink to="/projects" className="text-link">
                 <ArrowLeft width={18} height={18} strokeWidth={1.5} aria-hidden="true" />
                 {pb.back}
               </LLink>
@@ -238,7 +271,7 @@ export function BlogPostPage() {
           </Reveal>
         </div>
       </article>
-      <Blogs exclude={slug} title={pb.related} headingLabel={t.blogs.label} />
+      <Blogs exclude={slug} title={pb.related} headingLabel={t.blogs.label} textOnly />
     </>
   );
 }

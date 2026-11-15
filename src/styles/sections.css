@@ -387,6 +387,73 @@
   }
 }
 
+/* Photo-free hero (legal pages, 404) — same dark palette, no repeated photo. */
+.page-hero--plain {
+  min-height: 460px;
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgba(252, 255, 87, 0.16), transparent 60%),
+    radial-gradient(50% 70% at 10% 100%, rgba(254, 235, 246, 0.12), transparent 60%),
+    #232323;
+}
+.page-hero--plain .hero__shade {
+  display: none;
+}
+
+/* ═════════════ About story (about page) ═════════════ */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.story__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.story__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: 0.48px;
+  text-transform: capitalize;
+}
+.story__text {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.27px;
+  color: var(--ink-80);
+}
+.story__copy .pill-cta {
+  margin-top: 8px;
+}
+.story__media {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.story__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 1199px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .story__title {
+    font-size: 34px;
+  }
+  .story__text {
+    font-size: 16px;
+  }
+}
+
 /* ═════════════ Clients ═════════════ */
 .clients__title {
   max-width: 388px;
@@ -954,6 +1021,9 @@
     transform 0.45s var(--ease),
     box-shadow 0.45s;
 }
+.blog-card--text .blog-card__link {
+  min-height: 220px;
+}
 .blog-card.tone-green { --title: #244b1b; }
 .blog-card.tone-pink { --title: #561a31; }
 .blog-card__link {
@@ -1473,6 +1543,15 @@
   background:
     linear-gradient(90deg, rgba(20, 20, 20, 0.75) 0%, rgba(20, 20, 20, 0.2) 70%),
     rgba(42, 42, 42, 0.25);
+}
+.cta-band--plain {
+  background:
+    radial-gradient(55% 90% at 100% 0%, rgba(252, 255, 87, 0.22), transparent 60%),
+    radial-gradient(45% 80% at 0% 100%, rgba(216, 239, 211, 0.18), transparent 60%),
+    #2a2a2a;
+}
+.cta-band--plain .cta-band__shade {
+  display: none;
 }
 .cta-band__content {
   position: relative;

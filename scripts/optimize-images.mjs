@@ -10,9 +10,18 @@ const OUT = path.resolve("public/images");
 // Largest width each asset is ever displayed at (×2 for retina where it matters).
 const MAX_WIDTH = {
   hero: 2560,
-  services: 2000,
-  contact: 1400,
+  services: 2620, // shown 1310px wide → 2× for retina
+  contact: 1300,
   "about-team": 1300,
+  "team-": 1100,
+  "blog-": 900,
+  // Unsplash photos for the inner pages (see CREDITS.md)
+  "page-": 1920,
+  "post-": 1920,
+  "cta-": 1600,
+  "project-": 1000,
+  "about-story": 1400,
+  "contact-side": 1300,
 };
 const DEFAULT_MAX = 1000;
 
@@ -29,9 +38,11 @@ for (const file of files) {
       : name.startsWith("pay-")
         ? 120
         : (MAX_WIDTH[key] ?? DEFAULT_MAX);
+  const isPhoto = !/^(client|pay-)/.test(name);
   await sharp(path.join(SRC, file))
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality: 80 })
+    .resize({ width, withoutEnlargement: true, kernel: "lanczos3" })
+    // High quality + sharp chroma for photos (faces/skin tones), effort 6 for the best size/quality ratio.
+    .webp({ quality: isPhoto ? 86 : 90, smartSubsample: true, effort: 6 })
     .toFile(path.join(OUT, `${name}.webp`));
   console.log(`✓ ${name}.webp`);
 }

@@ -5,10 +5,27 @@ export const SITE_URL = (import.meta.env?.VITE_SITE_URL || "https://www.magencyi
 export const SITE_NAME = "MagencyINC";
 
 export const POST_SLUGS = ["techflow-app", "pure-organic", "urban-wear"];
+
+// Each photo is used exactly once on the site. These are the inner-page heroes (also used as og:image).
+export const PAGE_IMAGES = {
+  "/": "/images/hero.webp",
+  "/services": "/images/page-services.webp",
+  "/projects": "/images/page-projects.webp",
+  "/about": "/images/page-about.webp",
+  "/pricing": "/images/page-pricing.webp",
+  "/contact": "/images/page-contact.webp",
+  "/faq": "/images/page-faq.webp",
+};
 export const POST_IMAGES = {
-  "techflow-app": "/images/blog-1.webp",
-  "pure-organic": "/images/blog-2.webp",
-  "urban-wear": "/images/blog-3.webp",
+  "techflow-app": "/images/post-techflow.webp",
+  "pure-organic": "/images/post-pure-organic.webp",
+  "urban-wear": "/images/post-urban-wear.webp",
+};
+// Case-study cards on /projects (the home page cards use blog-1..3).
+export const PROJECT_IMAGES = {
+  "techflow-app": "/images/project-techflow.webp",
+  "pure-organic": "/images/project-pure-organic.webp",
+  "urban-wear": "/images/project-urban-wear.webp",
 };
 
 /** Every language-neutral path that should be prerendered and listed in the sitemap. */
@@ -19,7 +36,6 @@ export const STATIC_PATHS = [
   "/about",
   "/pricing",
   "/contact",
-  "/blog",
   "/faq",
   "/privacy",
   "/terms",
@@ -32,7 +48,6 @@ const PAGE_KEY = {
   "/about": "about",
   "/pricing": "pricing",
   "/contact": "contact",
-  "/blog": "blog",
   "/faq": "faq",
   "/privacy": "privacy",
   "/terms": "terms",
@@ -53,6 +68,7 @@ export function getSeo(lang, path) {
     const p = t.pages[PAGE_KEY[path]];
     title = p.seoTitle;
     description = p.seoDesc;
+    image = PAGE_IMAGES[path] ?? image;
   } else if (post && t.posts[post[1]]) {
     const p = t.posts[post[1]];
     title = `${p.title} — ${p.category} | ${SITE_NAME}`;

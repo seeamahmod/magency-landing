@@ -60,6 +60,12 @@ src/
 
 Spanish (as designed) lives at `/`; English lives at `/en/…`. Every page has `hreflang` alternates and an `x-default`.
 
+## Photos
+
+Every photo is a free [Unsplash](https://unsplash.com/license) photo and appears **only once** across the whole site. Each inner page has its own photos, and pages with no photo slot use a photo-free gradient. [CREDITS.md](CREDITS.md) lists every file, where it's used, and its Unsplash ID.
+
+The high-res originals live in `assets-src/`. `npm run optimize:images` exports them as WebP at about 2× display size (quality 86).
+
 ## Icons
 
 All design icons are replaced with Nucleo **core** icons (outline, 1.5 stroke), copied into `src/components/icons/`. See `icons/index.js` for the mapping.

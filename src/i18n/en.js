@@ -293,12 +293,21 @@ const en = {
       text: "Real brands, real results. See how we help our clients grow.",
       seoTitle: "Projects & Case Studies | MagencyINC",
       seoDesc: "MagencyINC case studies: TechFlow App, Pure Organic, Urban Wear and more brands we've helped grow.",
+      listLabel: "[ Case Studies ]",
+      listTitle: "Featured projects.",
     },
     about: {
       title: "About Us",
       text: "A global team of strategists, designers and content creators.",
       seoTitle: "About Us | MagencyINC",
       seoDesc: "Meet MagencyINC, the marketing agency helping businesses worldwide build their best image for over 9 years.",
+      storyLabel: "[ Our Story ]",
+      storyTitle: "Born to grow brands.",
+      storyText: [
+        "MagencyINC started as a small design studio with a simple idea: good marketing should drive real results, not just look good.",
+        "Today we are a global team of strategists, designers and content creators working with local businesses and large corporations in more than 50 countries.",
+      ],
+      storyImageAlt: "MagencyINC team collaborating in a modern office",
       stats: [
         { value: 9, suffix: "+", label: "Years of experience" },
         { value: 50, suffix: "+", label: "Countries served" },

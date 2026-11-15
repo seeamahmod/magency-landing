@@ -319,12 +319,21 @@ const es = {
       text: "Marcas reales, resultados reales. Mira cómo ayudamos a nuestros clientes a crecer.",
       seoTitle: "Proyectos y Casos de Éxito | MagencyINC",
       seoDesc: "Casos de éxito de MagencyINC: TechFlow App, Pure Organic, Urban Wear y más marcas que hemos ayudado a crecer.",
+      listLabel: "[ Casos de Éxito ]",
+      listTitle: "Proyectos destacados.",
     },
     about: {
       title: "Sobre Nosotros",
       text: "Un equipo global de estrategas, diseñadores y creadores de contenido.",
       seoTitle: "Sobre Nosotros | MagencyINC",
       seoDesc: "Conoce a MagencyINC, la agencia de marketing que ayuda a empresas de todo el mundo a crear su mejor imagen desde hace más de 9 años.",
+      storyLabel: "[ Nuestra Historia ]",
+      storyTitle: "Nacimos para hacer crecer marcas.",
+      storyText: [
+        "MagencyINC empezó como un pequeño estudio de diseño con una idea sencilla: el buen marketing debe generar resultados reales, no solo verse bien.",
+        "Hoy somos un equipo global de estrategas, diseñadores y creadores de contenido que trabaja con empresas locales y grandes corporaciones en más de 50 países.",
+      ],
+      storyImageAlt: "Equipo de MagencyINC colaborando en una oficina moderna",
       stats: [
         { value: 9, suffix: "+", label: "Años de experiencia" },
         { value: 50, suffix: "+", label: "Países atendidos" },

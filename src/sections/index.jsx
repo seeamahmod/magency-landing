@@ -256,12 +256,13 @@ export function WhyUs() {
 }
 
 /* ───────────────────────────── Team ───────────────────────────── */
+// Portrait photos: keep faces in frame in both the narrow (181px) and expanded (501px) states.
 const TEAM_IMG = [
-  ["team-1.webp", "50% 50%"],
-  ["team-2.webp", "50% 50%"],
-  ["team-3.webp", "74% 50%"],
-  ["team-4.webp", "58% 50%"],
-  ["team-5.webp", "50% 100%"],
+  ["team-1.webp", "50% 20%"],
+  ["team-2.webp", "50% 15%"],
+  ["team-3.webp", "50% 20%"],
+  ["team-4.webp", "50% 20%"],
+  ["team-5.webp", "50% 25%"],
 ];
 
 export function Team() {
@@ -332,21 +333,24 @@ export function Testimonials() {
 
 /* ───────────────────────────── Blogs ───────────────────────────── */
 export const POSTS = [
-  { slug: "techflow-app", img: "/images/blog-1.webp", pos: "50% 30%", tone: "tone-orange" },
+  { slug: "techflow-app", img: "/images/blog-1.webp", pos: "50% 50%", tone: "tone-orange" },
   { slug: "pure-organic", img: "/images/blog-2.webp", pos: "50% 50%", tone: "tone-green" },
   { slug: "urban-wear", img: "/images/blog-3.webp", pos: "50% 50%", tone: "tone-pink" },
 ];
 
-export function PostCard({ post, delay = 0, headingLevel = 3 }) {
+/** image: override the card photo (e.g. the projects page uses its own photos); null renders a text-only card. */
+export function PostCard({ post, delay = 0, headingLevel = 3, image = post.img, pos = post.pos }) {
   const { t } = useLang();
   const p = t.posts[post.slug];
   const H = `h${headingLevel}`;
   return (
-    <Reveal as="li" className={`blog-card ${post.tone}`} delay={delay}>
+    <Reveal as="li" className={`blog-card ${post.tone} ${image ? "" : "blog-card--text"}`} delay={delay}>
       <LLink to={`/blog/${post.slug}`} className="blog-card__link">
-        <div className="blog-card__media">
-          <img src={post.img} alt="" loading="lazy" style={{ objectPosition: post.pos }} width="412" height="280" />
-        </div>
+        {image && (
+          <div className="blog-card__media">
+            <img src={image} alt="" loading="lazy" style={{ objectPosition: pos }} width="412" height="280" />
+          </div>
+        )}
         <div className="blog-card__body">
           <div>
             <H className="card-title card-title--tight">{p.title}</H>
@@ -362,7 +366,8 @@ export function PostCard({ post, delay = 0, headingLevel = 3 }) {
   );
 }
 
-export function Blogs({ exclude, title, headingLabel }) {
+/** `exclude` hides one post; `textOnly` renders photo-free cards (used for "related" lists so no photo repeats). */
+export function Blogs({ exclude, title, headingLabel, textOnly = false }) {
   const { t } = useLang();
   const b = t.blogs;
   const list = POSTS.filter((p) => p.slug !== exclude);
@@ -376,7 +381,7 @@ export function Blogs({ exclude, title, headingLabel }) {
         />
         <ul className={`blogs__grid ${list.length < 3 ? "blogs__grid--two" : ""}`}>
           {list.map((post, i) => (
-            <PostCard key={post.slug} post={post} delay={i * 100} />
+            <PostCard key={post.slug} post={post} delay={i * 100} image={textOnly ? null : undefined} />
           ))}
         </ul>
       </div>
@@ -468,7 +473,7 @@ export function Pricing() {
 }
 
 /* ───────────────────────────── Contact ───────────────────────────── */
-export function Contact({ heading = true }) {
+export function Contact({ heading = true, image = "/images/contact.webp" }) {
   const { t } = useLang();
   const c = t.contact;
   return (
@@ -477,7 +482,7 @@ export function Contact({ heading = true }) {
         {heading && <SectionHeading label={c.label} title={<span id="contact-title">{c.title}</span>} text={c.text} width={632} />}
         <div className="contact__row">
           <Reveal className="contact__media zoom-card" variant="left">
-            <img src="/images/contact.webp" alt={c.imageAlt} loading="lazy" width="640" height="846" />
+            <img src={image} alt={c.imageAlt} loading="lazy" width="640" height="846" />
           </Reveal>
           <Reveal className="contact__panel" variant="right" delay={100}>
             <div className="contact__info">
@@ -509,13 +514,14 @@ export function Contact({ heading = true }) {
 }
 
 /* ───────────────────────────── CTA band (inner pages) ───────────────────────────── */
-export function CtaBand() {
+/** Call-to-action band. Pass a unique `image`, or omit it for the photo-free gradient variant. */
+export function CtaBand({ image }) {
   const { t } = useLang();
   return (
     <section className="section cta-band-wrap" aria-labelledby="cta-title">
       <div className="container">
-        <Reveal className="cta-band" variant="scale">
-          <BgMedia image="/images/hero.webp" className="cta-band__bg" />
+        <Reveal className={`cta-band ${image ? "" : "cta-band--plain"}`} variant="scale">
+          {image && <BgMedia image={image} className="cta-band__bg" />}
           <div className="cta-band__shade" aria-hidden="true" />
           <div className="cta-band__content">
             <p className="hero__tag">{t.cta.tag}</p>

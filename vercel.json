@@ -4,6 +4,18 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/en/projects",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -56,6 +56,7 @@ await writeFile(
   path.join(DIST, "_headers"),
   `/*\n${lines.join("\n")}\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=2592000\n`,
 );
+await writeFile(path.join(DIST, "_redirects"), "/blog /projects 301\n/en/blog /en/projects 301\n");
 await writeFile(
   path.resolve("vercel.json"),
   JSON.stringify(
@@ -65,6 +66,10 @@ await writeFile(
       outputDirectory: "dist",
       cleanUrls: true,
       trailingSlash: false,
+      redirects: [
+        { source: "/blog", destination: "/projects", permanent: true },
+        { source: "/en/blog", destination: "/en/projects", permanent: true },
+      ],
       headers: [
         { source: "/(.*)", headers: Object.entries(headers).map(([key, value]) => ({ key, value })) },
         { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },

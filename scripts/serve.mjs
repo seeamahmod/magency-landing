@@ -46,8 +46,11 @@ const api = {
 };
 
 createServer(async (req, res) => {
-  const apiRoute = api[new URL(req.url, "http://localhost").pathname.replace(/\/$/, "")];
+  const cleanPath = new URL(req.url, "http://localhost").pathname.replace(/\/$/, "");
+  const apiRoute = api[cleanPath];
   if (apiRoute) return apiRoute(req, res);
+  const redirect = { "/blog": "/projects", "/en/blog": "/en/projects" }[cleanPath];
+  if (redirect) return res.writeHead(301, { Location: redirect }).end();
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;

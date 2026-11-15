@@ -12,7 +12,7 @@ import {
   PricingPage,
   ContactPage,
   FaqPage,
-  BlogIndexPage,
+  BlogIndexRedirect,
   BlogPostPage,
   PrivacyPage,
   TermsPage,
@@ -52,7 +52,7 @@ const pageRoutes = (
     <Route path="pricing" element={<PricingPage />} />
     <Route path="contact" element={<ContactPage />} />
     <Route path="faq" element={<FaqPage />} />
-    <Route path="blog" element={<BlogIndexPage />} />
+    <Route path="blog" element={<BlogIndexRedirect />} />
     <Route path="blog/:slug" element={<BlogPostPage />} />
     <Route path="privacy" element={<PrivacyPage />} />
     <Route path="terms" element={<TermsPage />} />

@@ -162,8 +162,12 @@ main:focus {
 }
 
 /* ───────────── Layout ───────────── */
+/* Horizontal page padding that never goes under a notch / rounded corner in landscape. */
+:root {
+  --page-x: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+}
 .container {
-  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  width: min(var(--container), calc(100% - 2 * var(--page-x)));
   margin-inline: auto;
 }
 .section {
@@ -332,6 +336,26 @@ main:focus {
 .pill-cta--lg .pill-cta__circle {
   width: 56px;
   height: 56px;
+}
+/* Very narrow phones: long labels wrap inside the pill instead of pushing the button off-screen. */
+@media (max-width: 420px) {
+  .pill-cta {
+    max-width: 100%;
+  }
+  .pill-cta__label {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: auto;
+    min-height: 48px;
+    padding-block: 10px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .pill-cta--lg .pill-cta__label {
+    height: auto;
+    min-height: 56px;
+  }
 }
 .pill-cta:active .pill-cta__label,
 .pill-cta:active .pill-cta__circle {

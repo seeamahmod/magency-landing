@@ -24,6 +24,9 @@
 .site-header.is-hidden {
   transform: translateY(-100%);
 }
+.site-header {
+  padding-top: env(safe-area-inset-top);
+}
 .site-header__inner {
   position: relative;
   height: var(--header-h);
@@ -116,13 +119,17 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--white);
-  padding: calc(var(--header-h) + 32px) var(--gutter) 40px;
+  /* Content flows from the top (nothing pinned to the bottom edge), and the bottom padding clears the
+     home indicator plus mobile browser toolbars that float over the page (e.g. iOS Safari). */
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 32px) var(--page-x)
+    calc(96px + env(safe-area-inset-bottom));
   background: rgba(30, 30, 30, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 40px;
   animation: fade-in 0.35s var(--ease);
 }
 .mobile-menu[hidden] {
@@ -139,7 +146,8 @@
 .mobile-menu li a {
   display: block;
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: clamp(28px, 9vw, 40px);
+  overflow-wrap: anywhere;
   line-height: 1.2;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -152,7 +160,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
+  flex: none;
+  width: 100%;
+  max-width: 480px;
+  min-height: 56px;
+  padding: 12px 24px;
+  text-align: center;
   border-radius: 999px;
   background: var(--yellow);
   color: var(--yellow-ink);
@@ -291,8 +304,15 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 28px;
-    padding-top: calc(var(--header-h) + 80px);
-    padding-bottom: 56px;
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 80px);
+    /* The hero fills the screen with its content bottom-aligned, so leave room for the home indicator
+       and for mobile browser toolbars that float over the page (iOS Safari, Chrome). */
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .hero__content {
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
   }
   .hero__right {
     order: -1;
@@ -912,8 +932,9 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
+    margin-inline: calc(var(--page-x) * -1);
+    padding-inline: var(--page-x);
+    scroll-padding-inline: var(--page-x);
     gap: 16px;
   }
   .team__row::-webkit-scrollbar {
@@ -1372,8 +1393,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.2;
+  /* Wrap instead of clipping (long labels / emails on narrow boxes). */
+  overflow-wrap: anywhere;
 }
 .info-box__label {
   font-weight: 500;
@@ -1555,6 +1577,8 @@
 }
 .cta-band__content {
   position: relative;
+  width: 100%;
+  min-width: 0;
   padding: 48px;
   display: flex;
   flex-direction: column;
@@ -1909,7 +1933,7 @@
 @media (max-width: 1199px) {
   .site-footer__top {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px 32px;
   }
   .footer-news {
@@ -1924,8 +1948,11 @@
     padding-top: 56px;
   }
   .site-footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+  .footer-col__title {
+    white-space: normal;
   }
   .site-footer__brand img {
     width: 200px;

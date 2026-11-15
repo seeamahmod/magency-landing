@@ -110,7 +110,7 @@ const es = {
         iso: "2026-02-10T15:00",
       },
       {
-        quote: "\"Desde la planificación hasta la ejecución, Topnears superó nuestras expectativas. ¡Altamente recomendado!\"",
+        quote: "\"Desde la planificación hasta la ejecución, MagencyINC superó nuestras expectativas. ¡Altamente recomendado!\"",
         name: "Oliver Smith",
         date: "28 de febrero de 2026 9:00 am",
         iso: "2026-02-28T09:00",
@@ -250,7 +250,7 @@ const es = {
     title: "CLIENTES A LOS QUE HEMOS AYUDADO A PROSPERAR.",
     text: "Historias de éxito de empresas que hemos elevado.",
     emailLabel: "Envíanos un correo electrónico",
-    email: "hello@topnearsagency.com",
+    email: "hello@magencyinc.com",
     phoneLabel: "Llámanos",
     phone: "+1 (800) 987-6543",
     firstName: "Tu Nombre *",
@@ -390,7 +390,7 @@ const es = {
         },
         {
           h: "Tus derechos",
-          p: "Puedes solicitar el acceso, la corrección o la eliminación de tus datos en cualquier momento escribiendo a hello@topnearsagency.com.",
+          p: "Puedes solicitar el acceso, la corrección o la eliminación de tus datos en cualquier momento escribiendo a hello@magencyinc.com.",
         },
       ],
     },
@@ -410,7 +410,7 @@ const es = {
           h: "Propiedad intelectual",
           p: "Una vez completado el pago, todos los entregables finales pasan a ser propiedad del cliente.",
         },
-        { h: "Contacto", p: "Para cualquier consulta sobre estos términos, escríbenos a hello@topnearsagency.com." },
+        { h: "Contacto", p: "Para cualquier consulta sobre estos términos, escríbenos a hello@magencyinc.com." },
       ],
     },
     notFound: {

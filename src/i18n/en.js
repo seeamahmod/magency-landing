@@ -96,7 +96,7 @@ const en = {
         iso: "2026-02-10T15:00",
       },
       {
-        quote: "\"From planning to execution, Topnears exceeded our expectations. Highly recommended!\"",
+        quote: "\"From planning to execution, MagencyINC exceeded our expectations. Highly recommended!\"",
         name: "Oliver Smith",
         date: "February 28, 2026 9:00 am",
         iso: "2026-02-28T09:00",
@@ -226,7 +226,7 @@ const en = {
     title: "CLIENTS WE'VE HELPED THRIVE.",
     text: "Success stories from businesses we've elevated.",
     emailLabel: "Email us",
-    email: "hello@topnearsagency.com",
+    email: "hello@magencyinc.com",
     phoneLabel: "Call us",
     phone: "+1 (800) 987-6543",
     firstName: "Your First Name *",
@@ -358,7 +358,7 @@ const en = {
         { h: "Cookies", p: "This site doesn't use tracking cookies. We only store your language preference in your browser." },
         {
           h: "Your rights",
-          p: "You can request access to, correction of or deletion of your data at any time by writing to hello@topnearsagency.com.",
+          p: "You can request access to, correction of or deletion of your data at any time by writing to hello@magencyinc.com.",
         },
       ],
     },
@@ -372,7 +372,7 @@ const en = {
         { h: "Use of the site", p: "By using this site you accept these terms. The content is for information purposes only." },
         { h: "Services", p: "The scope, timeline and price of each project are agreed in writing before work begins." },
         { h: "Intellectual property", p: "Once payment is complete, all final deliverables become the property of the client." },
-        { h: "Contact", p: "For any questions about these terms, write to us at hello@topnearsagency.com." },
+        { h: "Contact", p: "For any questions about these terms, write to us at hello@magencyinc.com." },
       ],
     },
     notFound: {

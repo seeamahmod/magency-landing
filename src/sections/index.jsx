@@ -492,7 +492,11 @@ export function Contact({ heading = true, image = "/images/contact.webp" }) {
                 </span>
                 <span className="info-box__text">
                   <span className="info-box__label">{c.emailLabel}</span>
-                  <span>{c.email}</span>
+                  {/* Break after "@" when the box is narrow, never mid-word. */}
+                  <span>
+                    {c.email.split("@")[0]}@<wbr />
+                    {c.email.split("@")[1]}
+                  </span>
                 </span>
               </a>
               <a className="info-box" href="tel:+18009876543">

@@ -264,7 +264,8 @@ const en = {
     newsletterSubmit: "Subscribe",
     newsletterOk: "You're subscribed!",
     newsletterBad: "Enter a valid email.",
-    copyright: "© MagencyINC 2023 | All rights reserved.",
+    copyright: "© MagencyINC {year} | All rights reserved.",
+    designedBy: "Designed by",
     payments: "Accepted payment methods",
   },
   cta: {

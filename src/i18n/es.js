@@ -289,7 +289,8 @@ const es = {
     newsletterSubmit: "Suscribirse",
     newsletterOk: "¡Suscripción confirmada!",
     newsletterBad: "Introduce un correo válido.",
-    copyright: "© MagencyINC 2023 | Todos los derechos reservados.",
+    copyright: "© MagencyINC {year} | Todos los derechos reservados.",
+    designedBy: "Diseñado por",
     payments: "Métodos de pago aceptados",
   },
   cta: {

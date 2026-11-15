@@ -109,7 +109,13 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__bar">
-          <p>{t.footer.copyright}</p>
+          <p>
+            {t.footer.copyright.replace("{year}", __BUILD_YEAR__)}
+            <span className="site-footer__credit">
+              {" | "}
+              {t.footer.designedBy} <span translate="no">Seeam Ahmod</span>
+            </span>
+          </p>
           <ul className="payments" aria-label={t.footer.payments}>
             {PAYMENTS.map(([src, alt, w, h]) => (
               <li key={src}>

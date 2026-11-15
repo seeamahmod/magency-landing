@@ -24,6 +24,8 @@ function formsApi(mode) {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), formsApi(mode)],
+  // Footer year, fixed at build time so prerendered HTML and the client bundle always agree.
+  define: { __BUILD_YEAR__: JSON.stringify(String(new Date().getFullYear())) },
   build: {
     // No source maps in production: don't ship readable source to the public.
     sourcemap: false,

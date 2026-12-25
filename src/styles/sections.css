@@ -342,7 +342,7 @@
 
 /* Inner page hero */
 .page-hero {
-  min-height: 560px;
+  min-height: clamp(560px, 36vw, 760px);
   display: flex;
   align-items: flex-end;
 }

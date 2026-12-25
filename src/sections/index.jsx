@@ -33,6 +33,25 @@ function SplitWords({ text, base = 0, step = 70 }) {
   ));
 }
 
+/** Focus point per photo, so heads and faces stay inside every frame. */
+const FOCUS = {
+  "page-about": "40% 0%",
+  "page-contact": "33% 0%",
+  "page-pricing": "50% 0%",
+  "page-projects": "50% 0%",
+  "page-services": "60% 0%",
+  "post-pure-organic": "50% 0%",
+  "post-techflow": "50% 0%",
+  "cta-about": "50% 0%",
+  services: "50% 15%",
+  contact: "50% 17%",
+  "contact-side": "50% 0%",
+};
+const focus = (src = "") => {
+  const at = FOCUS[src.split("/").pop().replace(".webp", "")];
+  return at ? { objectPosition: at } : undefined;
+};
+
 /** Background media: plays a muted, looping, inline video when `video` is given, otherwise an image. */
 export function BgMedia({ image, video, alt = "", className = "", priority = false }) {
   return (
@@ -43,6 +62,7 @@ export function BgMedia({ image, video, alt = "", className = "", priority = fal
         <img
           src={image}
           alt={alt}
+          style={focus(image)}
           decoding="async"
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
@@ -258,7 +278,7 @@ export function WhyUs() {
 /* ───────────────────────────── Team ───────────────────────────── */
 // Portrait photos: keep faces in frame in both the narrow (181px) and expanded (501px) states.
 const TEAM_IMG = [
-  ["team-1.webp", "50% 20%"],
+  ["team-1.webp", "50% 5%"],
   ["team-2.webp", "50% 15%"],
   ["team-3.webp", "50% 20%"],
   ["team-4.webp", "50% 20%"],
@@ -334,7 +354,7 @@ export function Testimonials() {
 /* ───────────────────────────── Blogs ───────────────────────────── */
 export const POSTS = [
   { slug: "techflow-app", img: "/images/blog-1.webp", pos: "50% 50%", tone: "tone-orange" },
-  { slug: "pure-organic", img: "/images/blog-2.webp", pos: "50% 50%", tone: "tone-green" },
+  { slug: "pure-organic", img: "/images/blog-2.webp", pos: "15% 50%", tone: "tone-green" },
   { slug: "urban-wear", img: "/images/blog-3.webp", pos: "50% 50%", tone: "tone-pink" },
 ];
 
@@ -482,7 +502,7 @@ export function Contact({ heading = true, image = "/images/contact.webp" }) {
         {heading && <SectionHeading label={c.label} title={<span id="contact-title">{c.title}</span>} text={c.text} width={632} />}
         <div className="contact__row">
           <Reveal className="contact__media zoom-card" variant="left">
-            <img src={image} alt={c.imageAlt} loading="lazy" width="640" height="846" />
+            <img src={image} alt={c.imageAlt} style={focus(image)} loading="lazy" width="640" height="846" />
           </Reveal>
           <Reveal className="contact__panel" variant="right" delay={100}>
             <div className="contact__info">

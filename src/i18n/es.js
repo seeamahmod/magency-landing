@@ -304,7 +304,7 @@ const es = {
     services: {
       title: "Nuestros Servicios",
       text: "Estrategia, diseño y crecimiento digital bajo un mismo techo.",
-      seoTitle: "Servicios de Marketing Digital | MagencyINC",
+      seoTitle: "MagencyINC | Servicios de Marketing Digital",
       seoDesc:
         "Marketing de contenidos, SEO, redes sociales, identidad de marca y publicidad digital. Descubre cómo MagencyINC impulsa tu negocio.",
       moreLabel: "[ Todo lo que hacemos ]",
@@ -318,7 +318,7 @@ const es = {
     projects: {
       title: "Nuestros Proyectos",
       text: "Marcas reales, resultados reales. Mira cómo ayudamos a nuestros clientes a crecer.",
-      seoTitle: "Proyectos y Casos de Éxito | MagencyINC",
+      seoTitle: "MagencyINC | Proyectos y Casos de Éxito",
       seoDesc: "Casos de éxito de MagencyINC: TechFlow App, Pure Organic, Urban Wear y más marcas que hemos ayudado a crecer.",
       listLabel: "[ Casos de Éxito ]",
       listTitle: "Proyectos destacados.",
@@ -326,7 +326,7 @@ const es = {
     about: {
       title: "Sobre Nosotros",
       text: "Un equipo global de estrategas, diseñadores y creadores de contenido.",
-      seoTitle: "Sobre Nosotros | MagencyINC",
+      seoTitle: "MagencyINC | Sobre Nosotros",
       seoDesc: "Conoce a MagencyINC, la agencia de marketing que ayuda a empresas de todo el mundo a crear su mejor imagen desde hace más de 9 años.",
       storyLabel: "[ Nuestra Historia ]",
       storyTitle: "Nacimos para hacer crecer marcas.",
@@ -345,19 +345,19 @@ const es = {
     pricing: {
       title: "Planes de Precios",
       text: "Elige el plan que mejor se adapte a tu negocio. Sin costes ocultos.",
-      seoTitle: "Planes de Precios | MagencyINC",
+      seoTitle: "MagencyINC | Planes de Precios",
       seoDesc: "Precios claros para tu marketing: Paquete Inicial, Empresarial y Global. Elige el plan ideal para tu negocio.",
     },
     contact: {
       title: "Contáctanos",
       text: "Cuéntanos tu proyecto. Respondemos en menos de 24 horas.",
-      seoTitle: "Contacto | MagencyINC",
+      seoTitle: "MagencyINC | Contacto",
       seoDesc: "Ponte en contacto con MagencyINC para una consulta gratuita sobre tu marca y estrategia de marketing.",
     },
     blog: {
       title: "Blog y Casos",
       text: "Historias de éxito de empresas que hemos transformado.",
-      seoTitle: "Blog | MagencyINC",
+      seoTitle: "MagencyINC | Blog",
       seoDesc: "Lee los casos de éxito y artículos de MagencyINC sobre branding, SEO y marketing digital.",
       back: "Volver al blog",
       results: "Resultados",
@@ -366,13 +366,13 @@ const es = {
     faq: {
       title: "Preguntas Frecuentes",
       text: "Todo lo que necesitas saber antes de empezar.",
-      seoTitle: "Preguntas Frecuentes | MagencyINC",
+      seoTitle: "MagencyINC | Preguntas Frecuentes",
       seoDesc: "Respuestas a las preguntas más comunes sobre los servicios, plazos y precios de MagencyINC.",
     },
     privacy: {
       title: "Tu Privacidad Importa",
       text: "Cómo recopilamos, usamos y protegemos tus datos.",
-      seoTitle: "Política de Privacidad | MagencyINC",
+      seoTitle: "MagencyINC | Política de Privacidad",
       seoDesc: "Política de privacidad de MagencyINC: qué datos recopilamos y cómo los protegemos.",
       updated: "Última actualización: 1 de noviembre de 2026",
       sections: [
@@ -397,7 +397,7 @@ const es = {
     terms: {
       title: "Términos de Servicio",
       text: "Las condiciones que rigen el uso de nuestro sitio y servicios.",
-      seoTitle: "Términos de Servicio | MagencyINC",
+      seoTitle: "MagencyINC | Términos de Servicio",
       seoDesc: "Términos y condiciones de servicio de MagencyINC.",
       updated: "Última actualización: 1 de noviembre de 2026",
       sections: [
@@ -416,7 +416,7 @@ const es = {
     notFound: {
       title: "Página no encontrada",
       text: "La página que buscas no existe o ha sido movida.",
-      seoTitle: "404 — Página no encontrada | MagencyINC",
+      seoTitle: "MagencyINC | 404 — Página no encontrada",
       button: "Volver al inicio",
     },
   },

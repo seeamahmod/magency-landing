@@ -279,7 +279,7 @@ const en = {
     services: {
       title: "Our Services",
       text: "Strategy, design and digital growth under one roof.",
-      seoTitle: "Digital Marketing Services | MagencyINC",
+      seoTitle: "MagencyINC | Digital Marketing Services",
       seoDesc: "Content marketing, SEO, social media, brand identity and digital advertising. See how MagencyINC grows your business.",
       moreLabel: "[ Everything we do ]",
       moreTitle: "Services tailored to you.",
@@ -292,7 +292,7 @@ const en = {
     projects: {
       title: "Our Projects",
       text: "Real brands, real results. See how we help our clients grow.",
-      seoTitle: "Projects & Case Studies | MagencyINC",
+      seoTitle: "MagencyINC | Projects & Case Studies",
       seoDesc: "MagencyINC case studies: TechFlow App, Pure Organic, Urban Wear and more brands we've helped grow.",
       listLabel: "[ Case Studies ]",
       listTitle: "Featured projects.",
@@ -300,7 +300,7 @@ const en = {
     about: {
       title: "About Us",
       text: "A global team of strategists, designers and content creators.",
-      seoTitle: "About Us | MagencyINC",
+      seoTitle: "MagencyINC | About Us",
       seoDesc: "Meet MagencyINC, the marketing agency helping businesses worldwide build their best image for over 9 years.",
       storyLabel: "[ Our Story ]",
       storyTitle: "Born to grow brands.",
@@ -319,19 +319,19 @@ const en = {
     pricing: {
       title: "Pricing Plans",
       text: "Choose the plan that fits your business best. No hidden costs.",
-      seoTitle: "Pricing Plans | MagencyINC",
+      seoTitle: "MagencyINC | Pricing Plans",
       seoDesc: "Clear marketing pricing: Starter, Business and Global packages. Pick the right plan for your business.",
     },
     contact: {
       title: "Contact Us",
       text: "Tell us about your project. We reply within 24 hours.",
-      seoTitle: "Contact | MagencyINC",
+      seoTitle: "MagencyINC | Contact",
       seoDesc: "Get in touch with MagencyINC for a free consultation about your brand and marketing strategy.",
     },
     blog: {
       title: "Blog & Case Studies",
       text: "Success stories from businesses we've transformed.",
-      seoTitle: "Blog | MagencyINC",
+      seoTitle: "MagencyINC | Blog",
       seoDesc: "Read MagencyINC case studies and articles on branding, SEO and digital marketing.",
       back: "Back to blog",
       results: "Results",
@@ -340,13 +340,13 @@ const en = {
     faq: {
       title: "Frequently Asked Questions",
       text: "Everything you need to know before getting started.",
-      seoTitle: "FAQ | MagencyINC",
+      seoTitle: "MagencyINC | FAQ",
       seoDesc: "Answers to the most common questions about MagencyINC services, timelines and pricing.",
     },
     privacy: {
       title: "Your Privacy Matters",
       text: "How we collect, use and protect your data.",
-      seoTitle: "Privacy Policy | MagencyINC",
+      seoTitle: "MagencyINC | Privacy Policy",
       seoDesc: "MagencyINC privacy policy: what data we collect and how we protect it.",
       updated: "Last updated: November 1, 2026",
       sections: [
@@ -365,7 +365,7 @@ const en = {
     terms: {
       title: "Terms of Service",
       text: "The conditions that govern the use of our site and services.",
-      seoTitle: "Terms of Service | MagencyINC",
+      seoTitle: "MagencyINC | Terms of Service",
       seoDesc: "MagencyINC terms and conditions of service.",
       updated: "Last updated: November 1, 2026",
       sections: [
@@ -378,7 +378,7 @@ const en = {
     notFound: {
       title: "Page not found",
       text: "The page you're looking for doesn't exist or has been moved.",
-      seoTitle: "404 — Page not found | MagencyINC",
+      seoTitle: "MagencyINC | 404 — Page not found",
       button: "Back to home",
     },
   },

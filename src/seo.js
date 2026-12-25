@@ -71,7 +71,7 @@ export function getSeo(lang, path) {
     image = PAGE_IMAGES[path] ?? image;
   } else if (post && t.posts[post[1]]) {
     const p = t.posts[post[1]];
-    title = `${p.title} — ${p.category} | ${SITE_NAME}`;
+    title = `${SITE_NAME} | ${p.title} — ${p.category}`;
     description = p.excerpt;
     image = POST_IMAGES[post[1]];
     type = "article";
